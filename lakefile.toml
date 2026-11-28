@@ -1,0 +1,19 @@
+name = "ProofKuperbergModularHadamard"
+version = "0.1.0"
+defaultTargets = ["Result"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Result"
+roots = ["Result"]
+globs = ["Result"]
+
+[[lean_lib]]
+name = "Quantum"
+srcDir = "."
+roots = ["Quantum.Hadamard.Affine", "Quantum.Hadamard.AffineSeeds", "Quantum.Hadamard.ArithmeticBase", "Quantum.Hadamard.ArithmeticLinear", "Quantum.Hadamard.ArithmeticNecessity", "Quantum.Hadamard.ArithmeticPowers", "Quantum.Hadamard.ArithmeticProduct", "Quantum.Hadamard.ArithmeticReduction", "Quantum.Hadamard.ArithmeticSeed", "Quantum.Hadamard.ArithmeticSquare", "Quantum.Hadamard.Asymptotic", "Quantum.Hadamard.AsymptoticBuild", "Quantum.Hadamard.Basic", "Quantum.Hadamard.Conference", "Quantum.Hadamard.ConferenceSeed", "Quantum.Hadamard.Extension", "Quantum.Hadamard.FiniteFieldAffine", "Quantum.Hadamard.Kuperberg", "Quantum.Hadamard.Lex", "Quantum.Hadamard.Paley", "Quantum.Hadamard.PaleyCore", "Quantum.Hadamard.PaleyGeometry", "Quantum.Hadamard.PaleyKuperberg", "Quantum.Hadamard.PaleyNecessity", "Quantum.Hadamard.PaleyParity", "Quantum.Hadamard.PaleyProjective", "Quantum.Hadamard.PaleySign", "Quantum.Hadamard.Regular", "Statements.KuperbergStatement"]
+globs = ["Quantum.Hadamard.Affine", "Quantum.Hadamard.AffineSeeds", "Quantum.Hadamard.ArithmeticBase", "Quantum.Hadamard.ArithmeticLinear", "Quantum.Hadamard.ArithmeticNecessity", "Quantum.Hadamard.ArithmeticPowers", "Quantum.Hadamard.ArithmeticProduct", "Quantum.Hadamard.ArithmeticReduction", "Quantum.Hadamard.ArithmeticSeed", "Quantum.Hadamard.ArithmeticSquare", "Quantum.Hadamard.Asymptotic", "Quantum.Hadamard.AsymptoticBuild", "Quantum.Hadamard.Basic", "Quantum.Hadamard.Conference", "Quantum.Hadamard.ConferenceSeed", "Quantum.Hadamard.Extension", "Quantum.Hadamard.FiniteFieldAffine", "Quantum.Hadamard.Kuperberg", "Quantum.Hadamard.Lex", "Quantum.Hadamard.Paley", "Quantum.Hadamard.PaleyCore", "Quantum.Hadamard.PaleyGeometry", "Quantum.Hadamard.PaleyKuperberg", "Quantum.Hadamard.PaleyNecessity", "Quantum.Hadamard.PaleyParity", "Quantum.Hadamard.PaleyProjective", "Quantum.Hadamard.PaleySign", "Quantum.Hadamard.Regular", "Statements.KuperbergStatement"]
