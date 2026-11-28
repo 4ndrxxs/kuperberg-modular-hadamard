@@ -1,0 +1,54 @@
+\section{From progressions to individual orders}
+\begin{lemma}\label{lem:four}
+For fixed odd positive \(m\), every progression through a multiple of four contains arbitrarily large supported orders divisible by four.
+\end{lemma}
+\begin{proof}
+Write the target \(4w\) and use the period \(L=4A\), where \(A\) is the given period. Choose \(c\in\{2,4\}\) with \(cw\not\equiv1\pmod3\). For every prime \(p\mid L\) choose a nonzero residue \(z_p\) with \(z_p^2\ne cw\bmod p\). At \(2\) and \(3\) take \(1\). At \(p\ge5\) at most two nonzero residues are excluded. The Chinese remainder theorem and Dirichlet's theorem give a prime \(q>m\) with \(q\equiv z_p\bmod p\) at all these primes. Both \(q\) and \(cw-q^2\) are then units modulo \(L\). Choose arbitrarily large primes \(\ell\equiv cwq^{-2}-1\bmod L\).
+For \(c=4\) we have \(\ell\equiv3\pmod4\), and Paley gives a real Hadamard matrix of order \(\ell+1\). For \(c=2\) use the real order \(2(\ell+1)\), given by Paley's second construction or by doubling his first. In each case the real order times \(q^2\) is \(4w\bmod L\). Lemma~\ref{sqs-affine-net} over \(\F_q\), with the number of slopes chosen in \([0,m-1]\) to be \(q/2\bmod m\), gives \(\MH(m,q^2)\). Tensoring proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:centers}
+Let \(m>1\) be odd and let \(r\) be a residue modulo \(m\). If one of \(r,r-1,r-2\) is a unit modulo \(m\), there is a fixed positive multiple \(\Delta\) of \(m\) that can be added to every positive supported order of residue \(r\).
+\end{proposition}
+\begin{proof}
+In the first and third cases below the chosen prime \(q\) is a unit modulo \(m\). Take \(d\ge2\) divisible by \(m\operatorname{ord}_m(q)\). Grouping the length-\(d\) geometric sum into blocks of length \(\operatorname{ord}_m(q)\) gives \(S_d\equiv0\pmod m\) and \(q^d\equiv1\pmod m\).
+
+If \(r\) is a unit, choose a prime \(q\equiv4r^{-1}\pmod m\). The point--hyperplane incidence matrix \(N\) of \(\mathrm{PG}(d,q)\) has size \(v=1+qS_d\), row sum \(S_d\) and pairwise intersections \(S_{d-1}\). Hence \(D=J-2N\) has row sum \(v-2S_d\equiv1\). Its off-diagonal row products equal \(v-4q^{d-1}\equiv1-r\). Lemma~\ref{lem:splice} gives \(\Delta=qS_d\).
+
+If \(r-1\) is a unit, choose primes \(q,s\equiv3\pmod4\) with \(q\equiv r-1\pmod m\) and \(s\equiv q^{-1}\pmod m\). All the required prime choices follow from Dirichlet's theorem. For \(t=q,s\) let \(K_t\) be the quadratic-character matrix on \(\F_t\), with zero diagonal. Its row sum is zero, \(K_t^{\T}=-K_t\), and \(K_tK_t^{\T}=tI-J_t\). Form the sign matrix
+\[
+ D=K_s\otimes J_q+I_s\otimes(K_q+I_q).
+\]
+Its row sum is one and its order is \(sq\equiv1\pmod m\). The cross terms in its Gram matrix cancel. Expanding the remaining terms gives
+\[
+ DD^{\T}=(q+1)I+(sq-1)I_s\otimes J_q-qJ_{sq}.
+\]
+Consequently distinct row products are either \(-q\) or \(sq-q-1\), both \(1-r\bmod m\). Apply Lemma~\ref{lem:splice} with \(\Delta=sq-1\).
+
+If \(r-2\) is a unit, choose a prime \(q\equiv3\pmod4\) with \(q\equiv2(r-2)^{-1}\pmod m\). Now \(2(q+1)q^{d-1}\equiv 2+2q^{-1}\equiv r\). Lemma~\ref{lem:brouwer} supplies \(\Delta=2qS_d\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For part~\ref{it:dense} suppose first that \(Q_m(n)\) holds. For odd \(n\) apply Theorem~\ref{sqs-progression}. At \(n\equiv2\pmod4\), the local interpretation in Section~2 gives \eqref{tw-admissible}, so Theorem~\ref{tw-density} applies. For \(4\mid n\) use Lemma~\ref{lem:four}. For the reverse implication take the period \(4m\). A positive supported order in this progression has \(Q_m(h)\) by Section~2. Both the number of squares and the residue modulo \(m\) agree for \(h\) and \(n\).
+
+For part~\ref{it:point}, the all-ones matrices handle \(m=1\). For each qualifying \(r\bmod m\) choose \(\Delta\) from Proposition~\ref{prop:centers}. Partition the orders of this residue into their finitely many classes modulo \(4m\Delta\). The truth of \(Q_m\) is constant on each class. In every class where it holds, part~\ref{it:dense} gives a positive supported representative. Above that representative, every member of the same class is obtained by repeatedly adding \(\Delta\). Each step preserves the residue \(r\). Taking the maximum of the finitely many representatives gives a common bound, and necessity was proved in Section~2.
+
+Finally each odd prime divides at most one of three consecutive integers \(n,n-1,n-2\). With at most two distinct prime divisors of \(m\), at least one of these integers is coprime to \(m\), proving part~\ref{it:two}.
+\end{proof}
+
+For moduli with three distinct prime divisors the hypothesis of Proposition~\ref{prop:centers} can fail. For instance take \(m=315\) and \(n\equiv51\pmod{315}\). The primes \(3,5,7\) divide \(n,n-1,n-2\), respectively. The progression characterization still applies at this modulus. Determining whether every sufficiently large admissible order is supported for every positive odd \(m\) remains a question beyond Theorem~\ref{th:main}.
+
+\section*{Formal verification and availability}
+The supplementary source uses Lean 4.36.0 and a fixed mathlib revision. The module \texttt{Quantum.Hadamard.CompositeSquareNorms} proves the square-sum formulation. The module \texttt{Quantum.Hadamard.ThreeCenterConductor} proves the pointwise conclusion under the three coprimality alternatives. The public source is available in the \href{https://github.com/4ndrxxs/formal-combinatorics/tree/b5b7d5fe03ebaebdd9df5d3b033b410d863d54a8}{versioned proof repository}. Two independently written statements in the supplement express the results directly in terms of square integer sign matrices. The release documentation gives commands to compile the sources and to inspect the axioms of the public endpoints. The authorship and bibliographic priority of the published constructions are independent of these machine checks. AI tools assisted the development of the proofs and the preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{dkl} S.~T. Dougherty, J.-L. Kim and H. Liu, Constructions of self-dual codes over finite commutative chain rings, \emph{Int. J. Inf. Coding Theory} \textbf{1} (2010), 171--190. \href{https://doi.org/10.1504/IJICOT.2010.032133}{doi:10.1504/IJICOT.2010.032133}.
+\bibitem{mt} A. Munemasa and H. Tamura, The codes and the lattices of Hadamard matrices, \emph{European J. Combin.} \textbf{33} (2012), 519--533. \href{https://doi.org/10.1016/j.ejc.2011.11.007}{doi:10.1016/j.ejc.2011.11.007}.
+\bibitem{brouwer} A.~E. Brouwer, \emph{An infinite series of symmetric designs}, Report ZW 202/83, Mathematisch Centrum, Amsterdam, 1983. \href{https://ir.cwi.nl/pub/6553/6553D.pdf}{CWI archive}.
+\bibitem{mb} O.~Marrero and A.~T. Butson, Modular Hadamard matrices and related designs. II, \emph{Canad. J. Math.} \textbf{24} (1972), 1100--1109.
+\bibitem{ls} M.~H. Lee and F.~Sz\H{o}ll\H{o}si, Hadamard matrices modulo 5, \emph{J. Combin. Des.} \textbf{22} (2014), 171--178. \href{https://arxiv.org/abs/1307.1981}{arXiv:1307.1981}.
+\bibitem{kuperberg} V.~Kuperberg, Hadamard matrices modulo \(p\) and small modular Hadamard matrices, \emph{J. Combin. Des.} \textbf{24} (2016), 393--405. \href{https://doi.org/10.1002/jcd.21522}{doi:10.1002/jcd.21522}.
+\bibitem{kline} J.~Kline, \emph{Modular Hadamard matrices at large orders}, author preprint, version 0.1.0, 21 November 2026. \href{https://doi.org/10.5281/zenodo.24421216}{doi:10.5281/zenodo.24421216}.
+\bibitem{marosi} M.~Marosi, \emph{Kuperberg's Conjecture 5.1 on modular Hadamard matrices}, 27 November 2026. \href{https://github.com/Mapika/math/blob/a4a8f72e21f670f255353adeef3afabecc28c4e7/Unsolved/Papers/HadamardPrimeAsymptotic.lean}{Lean statement and proof}.
+\bibitem{paley} R.~E.~A.~C. Paley, On orthogonal matrices, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\end{thebibliography}

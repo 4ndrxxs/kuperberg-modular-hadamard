@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\MH}{\mathrm{MH}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathsf T}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={Square norms and the orders of modular Hadamard matrices}}
+\title{Square norms and the orders of\\ modular Hadamard matrices}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a positive odd integer \(m\). We characterize the residue classes through which modular Hadamard orders occur in every arithmetic progression. At an integer \(n\), the criterion is that \(n\) be a sum of \(\gcd(n,4)\) squares modulo \(m\). For moduli with at most two distinct prime factors, the same condition characterizes existence at every sufficiently large order \(n\) itself. In particular this proves the remaining prime case of Kuperberg's Conjecture~5.1 and extends the classification to arbitrary odd prime powers. For general odd \(m\), the pointwise conclusion holds if one of \(n,n-1,n-2\) is a unit modulo \(m\). The proof uses a local obstruction at primes congruent to three modulo four, an involution of a Paley conference construction and three families of additive extensions. The supplementary Lean development verifies the statements for integer sign matrices.
+\end{abstract}
+
+\section{The order problem}
+An \(m\)-modular Hadamard matrix of order \(n\) is an \(n\times n\) integer matrix \(H\) with entries in \(\{-1,1\}\) and \(HH^{\T}\equiv nI\pmod m\). Write \(\MH(m,n)\) for its existence, with the modulus first throughout. The diagonal condition is automatic. Put \(d(n)=\gcd(n,4)\) and define
+\[
+  Q_m(n)\quad\Longleftrightarrow\quad
+  n\equiv x_1^2+\cdots+x_{d(n)}^2\pmod m
+  \quad\text{for some }x_1,\ldots,x_{d(n)}\in\Z .
+\]
+A zero residue counts as a square. Throughout, an arithmetic progression through \(n\) has the form \(n+A\Z\) with \(A\ge1\).
+
+\begin{theorem}\label{th:main}
+Let \(m\) be positive and odd.
+\begin{enumerate}
+\item\label{it:dense}
+For each \(n\ge0\), \(Q_m(n)\) holds if and only if every arithmetic progression through \(n\) contains arbitrarily large positive \(h\) satisfying \(\MH(m,h)\).
+\item\label{it:point}
+There exists \(B_m\) such that, for every \(n\ge B_m\) having at least one of \(n,n-1,n-2\) coprime to \(m\), we have
+\[
+                     \MH(m,n)\quad\Longleftrightarrow\quad Q_m(n).
+\]
+\item\label{it:two}
+If \(m\) has at most two distinct prime factors, the equivalence in \ref{it:point} holds for every \(n\ge B_m\).
+\end{enumerate}
+\end{theorem}
+
+For odd \(n\) the test asks for one square. For \(n\equiv2\pmod4\) it asks for two, and for \(4\mid n\) it always holds by Lagrange's four-square theorem. At an odd prime \(p\), all residues are sums of two squares modulo \(p\), including zero. Thus for every sufficiently large \(n\) an \(\MH(p,n)\) exists precisely when \(n\) is even or \(n\) is a square modulo \(p\). This is the assertion of Kuperberg's Conjecture~5.1, with zero included \cite{kuperberg}. Higher powers differ even at even orders. For example, at modulus \(45\) no order \(n\equiv6\pmod{180}\) is possible, since \(v_3(n)=1<2\). Every sufficiently large order \(n\equiv18\pmod{180}\) is possible, since \(18=3^2+3^2\).
+
+Marrero and Butson developed the relation between modular Hadamard matrices and designs \cite{mb}. Lee and Sz\H{o}ll\H{o}si classified the orders modulo five \cite{ls}. Kuperberg obtained results at several prime moduli and proposed the general prime criterion \cite{kuperberg}. Kline's public manuscript \cite{kline} proves this criterion for odd primes \(p\not\equiv1\pmod8\), including the zero class. It also establishes large multiples-of-four results for several composite moduli. Our proof includes primes \(p\equiv1\pmod8\) and treats the singular local factors that occur at composite moduli. We use the direct-sum method of \cite{ls,kuperberg,kline}, including the projective and Brouwer extensions as set out in \cite{kline}. Our progression assertion concerns arbitrarily large witnesses for each period. It gives no estimate for their frequency. The threshold in part~\ref{it:point} may depend on the modulus.
+
+\section{Necessary local conditions}
+
+Marosi also gives a Lean proof of the criterion for every odd prime,
+using a primitive-element construction for \(p\equiv1\pmod8\)
+\cite{marosi}. For the composite moduli in Theorem~\ref{th:main} we also need
+the following local information at prime powers.
+Fix \(p^e\parallel m\), where this notation means that \(p^e\) is the exact power dividing \(m\). Suppose \(\MH(m,n)\). It suffices to work modulo \(p^e\).
+
+\begin{lemma}\label{lem:odd-necessary}
+If \(n\) is odd, then \(n\) is a square modulo \(p^e\).
+\end{lemma}
+\begin{proof}
+If \(p^e\mid n\), use zero. Otherwise write \(n=gu\), where \(g=p^v\) and \(p\nmid u\). The Gram congruence gives an integer matrix \(B\) with
+\[
+  HH^{\T}=gB,\qquad B\equiv uI\pmod{p^{e-v}} .
+\]
+In particular \(p\nmid\det B\). Write \(n=2k+1\). Since \((\det H)^2=g^{2k+1}\det B\), we have \(g^k\mid\det H\). The integer \(z=\det H/g^k\) satisfies
+\[
+ z^2=g\det B\equiv g u^{2k+1}=n u^{2k}\pmod{p^e}.
+\]
+Multiplying by \(u^{-2k}\) gives the desired square.
+\end{proof}
+
+\begin{lemma}\label{lem:inert}
+Suppose \(n\equiv2\pmod4\), \(p\equiv3\pmod4\) and \(v=v_p(n)<e\). Then \(v\) is even.
+\end{lemma}
+\begin{proof}
+Suppose \(v\) is odd. Put \(g=p^v\), and take \(B\) as in the preceding proof. Over \(R=\Z/g\Z\) let \(D\) denote the reduction of \(H\), and put \(C=\operatorname{im}D^{\T}\subseteq R^n\). Since \(DD^{\T}=0\), we have \(C\subseteq\ker D=C^\perp\). Conversely let \(x\in\ker D\), lift it to an integer column \(X\) and write \(HX=gz\). The adjugate identity gives
+\[
+ H H^{\T}\operatorname{adj}(B)z=g\det(B)z=H(\det(B)X).
+\]
+The determinant of \(H\) is nonzero, so cancellation over \(\mathbb Q\), followed by reduction modulo \(g\), gives \(\det(B)x\in C\). The scalar \(\det B\) is a unit. Thus \(C=\ker D\).
+
+Let \(\psi(a)=\exp(2\pi i a/g)\) and \(G(g)=\sum_{t\in R}\psi(t^2)\). For each \(y\in R^n\), translation \(x\mapsto x+D^{\T}y\) preserves the sum of \(\psi(x\cdot x)\) over \(x\). Averaging these sums over \(y\) kills precisely the terms with \(Dx\ne0\), by character orthogonality and the invertibility of \(2\). For \(x\in\ker D=C\), we have \(x\cdot x=0\). It follows that \(G(g)^n=|\ker D|>0\).
+
+For clarity, write \(x=a+p^{s+1}b\) modulo \(p^{s+2}\), with \(a\bmod p^{s+1}\) and \(b\bmod p\). Summing first over \(b\) forces \(p\mid a\), which gives \(G(p^{s+2})=pG(p^s)\), with \(G(1)=1\). At the prime, \(\overline{G(p)}=-G(p)\), by the quadratic character expansion and \(\bigl(\frac{-1}{p}\bigr)=-1\). Also \(|G(p)|^2=p\), by substituting \((a-b,a+b)\) for \((a,b)\) in the double sum for the absolute square. Thus \(G(p^v)^2=-p^v\) for odd \(v\). Now \(G(g)^n=(-g)^{n/2}<0\), a contradiction.
+\end{proof}
+
+The appearance of a self-dual row code has a precedent for ordinary Hadamard matrices in Munemasa and Tamura \cite{mt}. The length restriction also follows from the middle torsion code over a chain ring of odd nilpotency index \cite[Theorem~5.2]{dkl}. The divided Gram matrix above supplies self-duality at the singular modular order.
+
+At \(n\equiv2\pmod4\), the condition of Lemma~\ref{lem:inert} at every nonsaturated \(p\equiv3\pmod4\) is equivalent to being a sum of two squares modulo \(m\). In one direction, \(p\mid x^2+y^2\) implies \(p\mid x,y\). Iterating shows that any valuation strictly below \(e\) in such a residue is even. Conversely Lemma~\ref{tw-conic} below gives a representation \(2b(x^2+1)y^2\) locally with \(b\in\{1,2\}\). For \(b=1\) the summands are the squares of \((x+1)y\) and \((x-1)y\). For \(b=2\) use \(2xy\) and \(2y\). The Chinese remainder theorem combines the coordinates. Along with Lemma~\ref{lem:odd-necessary} and the four-square theorem this proves \(\MH(m,n)\Rightarrow Q_m(n)\) for all positive \(n\).
+
+\section{Extensions and an involution of a Paley matrix}
+We record the constructions needed in the proofs of sufficiency. Tensor products multiply supported orders, since the Gram matrix of a tensor product is the tensor product of the Gram matrices.
+
+\begin{lemma}\label{lem:splice}
+Suppose \(D\) is a sign matrix of size \(v\equiv1\pmod m\) whose row sums are \(1\) and whose distinct row products are \(1-r\), both modulo \(m\). If \(h\) is positive, \(h\equiv r\pmod m\), and \(\MH(m,h)\), then \(\MH(m,h+v-1)\).
+\end{lemma}
+\begin{proof}
+Normalize the first row and column of a witnessing matrix to ones by sign changes, then remove them to get a core \(K\) of size \(h-1\). Its row sums and its distinct row products are \(-1\pmod m\). The block matrix with \(K,D\) on the diagonal and all-ones rectangular blocks elsewhere is a sign matrix. Distinct row products in the three cases reduce respectively to \(v-1\), \(-1+1\), and \(h-1+1-r\). Each is zero modulo \(m\).
+\end{proof}
+
+\begin{lemma}\label{lem:brouwer}
+Let \(q\equiv3\pmod4\) be prime and \(d\ge2\). Set \(S_d=1+q+\cdots+q^{d-1}\). If \(m\mid2S_d\), then \(2qS_d\) can be added to every positive supported order of residue \(2(q+1)q^{d-1}\pmod m\).
+\end{lemma}
+\begin{proof}
+Brouwer's symmetric design \cite{brouwer} has \(v=1+2qS_d\), block size \(k=q^d\), and pairwise block intersection \(\lambda=q^{d-1}(q-1)/2\). Its Hadamard input of order \(2(q+1)\) is obtained by doubling Paley's construction \cite{paley}. For the sign incidence matrix \(D=2N-J\) the row sum \(2k-v=1-2S_d\) is \(1\pmod m\). Its distinct row products are \(v-4(k-\lambda)=v-2(q+1)q^{d-1}\). Apply Lemma~\ref{lem:splice}.
+\end{proof}
+
+\begin{lemma}\label{lem:involution}
+Suppose an \(\MH(m,h)\) is invariant under simultaneous permutation of rows and columns by an involution with \(f\) fixed points and \(k\) transpositions. For every \(Q\ge2\) with \(Q\equiv2\pmod m\), one has \(\MH(m,f+kQ)\).
+\end{lemma}
+\begin{proof}
+Label the members of each pair by \(1,2\) and enlarge that label set to \(\{1,\ldots,Q\}\) in every moving orbit. A block between two moving orbits has one entry value on the diagonal in the labels and one off it, by simultaneous interchange. Use these same two values on the enlarged blocks. A block between a moving and a fixed orbit is constant in the moving label and hence also extends.
+
+Fix two distinct expanded rows. Assign their moving labels to \(1,2\) preserving their equality pattern and their fixed-orbit identities. The corresponding original rows are distinct. In a moving column orbit, every extra column label beyond the chosen two contributes precisely the product of the two ordinary, off-label values, using the constant value for a fixed row. Thus each change in the scalar product is a multiple of \(Q-2\). Fixed columns contribute as before. Orthogonality follows modulo \(m\).
+\end{proof}
+
+\begin{lemma}\label{lem:paley-scale}
+Let \(t\equiv3\pmod4\) be prime. If \(\MH(m,2v)\) with \(m,v\) odd, then there is a supported order
+\[
+ h=2v(t^2+1)+mv\,t(t-1)
+ \quad\text{with}\quad h\equiv2\pmod4,\qquad h\equiv2v(t^2+1)\pmod m .
+\]
+\end{lemma}
+\begin{proof}
+On \(\F_{t^2}\cup\{\infty\}\) take the symmetric Paley conference matrix \(C\). Its finite entries are the quadratic character of the difference of their labels, with zero on the diagonal, and its infinity border has ones off the diagonal. The Paley identity gives \(CC^{\T}=t^2I\) \cite{paley}. Frobenius \(x\mapsto x^t\) preserves \(C\) and fixes \(t+1\) labels. Choose a witnessing sign matrix \(H\) of order \(2v\), and take \(J=\left(\begin{smallmatrix}0&I_v\\-I_v&0\end{smallmatrix}\right)\). Then
+\[
+                     A=C\otimes H+I\otimes JH
+\]
+has sign entries. In its Gram matrix, \(HH^{\T}\equiv2vI\) and \(J^{\T}=-J\) cancel the cross terms, giving \(AA^{\T}\equiv2v(t^2+1)I\). Frobenius acts on the first factor. There are \(2v(t+1)\) fixed labels and \(v t(t-1)\) transpositions. Apply Lemma~\ref{lem:involution} with \(Q=m+2\). In the order formula the first term is \(0\pmod4\) and the second is \(2\pmod4\).
+\end{proof}
+
+\input{square-seeds}
+\input{twice-seeds}
+\input{conclusion}
+\end{document}

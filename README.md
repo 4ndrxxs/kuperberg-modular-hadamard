@@ -30,6 +30,12 @@ An affine-plane construction supplies initial orders in the nonzero square class
 
 For $p\equiv3\pmod4$ the proof uses projective-space extensions to reach the required parities. For $p\equiv5\pmod8$, the ordinary order-two Hadamard matrix already has nonsquare order modulo $p$. [Prime cases in `HadamardMod.kuperberg`](Quantum/Hadamard/Kuperberg.lean#L18-L28)
 
+## English manuscript
+
+The manuscript proves the eventual order criterion for odd primes in Theorem 1.1 and studies related questions for composite moduli. Marosi independently published a Lean proof of the odd-prime criterion. [Independent formalization](https://github.com/Mapika/math/blob/a4a8f72e21f670f255353adeef3afabecc28c4e7/Unsolved/Papers/HadamardPrimeAsymptotic.lean)
+
+[Read the manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/modular-orders.tex)
+
 ## Check the proof
 
 From the repository root, use the pinned Lean toolchain and run

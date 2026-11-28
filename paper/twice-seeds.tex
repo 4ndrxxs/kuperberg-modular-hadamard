@@ -1,0 +1,195 @@
+\section{Orders congruent to two modulo four}\label{tw-section}
+
+Fix a positive odd modulus \(m\). We call \(r\) admissible at twice-odd
+orders if for every \(p^e\parallel m\) with \(p\equiv3\pmod4\),
+\begin{equation}\label{tw-admissible}
+ p^e\mid r\quad\text{or}\quad v_p(r)<e\text{ and }v_p(r)\equiv0\pmod2.
+\end{equation}
+This depends only on \(r\bmod m\). We prove that every such residue occurs
+as a matrix order in every compatible arithmetic progression.
+
+\begin{lemma}\label{tw-conic}
+Let \(p\) be odd, \(e\ge1\), and \(R=\Z/p^e\Z\). Suppose that \(r\in R\)
+satisfies \eqref{tw-admissible} when \(p\equiv3\pmod4\).
+There exist \(b\in\{1,2\}\), \(x\in R^\times\), and \(y\in R\) such that
+\begin{equation}\label{tw-local-form}
+  r=2b(x^2+1)y^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a unit \(u\in R\), being a square is equivalent to having square
+reduction in \(\F_p\). Indeed, each nonzero square root modulo \(p\) lifts
+successively modulo \(p^j\), since the derivative at the root is a unit.
+Suppose first that \(r\) is a unit. If \(r=s^2\), use
+\((b,x,y)=(1,1,s/2)\). If \(r\) and \(2\) are both nonsquares, the
+index-two square subgroup of \(\F_p^\times\) shows that \(r/2=s^2\) in
+\(R\). Use \((b,x,y)=(2,1,s/2)\).
+
+It remains to treat a nonsquare unit \(r\) with \(2\) a square. Put
+\(w=r/2\). In \(\F_p\), the squares and the set of differences between
+\(\bar w\) and a square each have \((p+1)/2\) elements. Their intersection
+gives \(\bar w=c^2+d^2\). Both \(c\) and \(d\) are nonzero because
+\(\bar w\) is a nonsquare. Lift \(d\) to a unit \(D\in R\). The unit
+\(w-D^2\) has a square root \(C\) lifting \(c\). Then
+\((b,x,y)=(1,C/D,D)\) gives \eqref{tw-local-form}.
+
+For \(r=0\) take \((b,x,y)=(1,1,0)\). If \(r\ne0\) is singular and
+\(p\equiv1\pmod4\), the unit \(r/2-1\) reduces to the nonzero square
+\(-1\). Choose \(x^2=r/2-1\) and set \(b=y=1\).
+At a prime \(p\equiv3\pmod4\), a remaining singular residue has an
+integer representative \(p^{2j}u\) with \(u\) a unit. Apply the unit case
+to \(u\) modulo \(p^e\) and multiply the resulting \(y\) by \(p^j\).
+\end{proof}
+
+\begin{lemma}\label{tw-switch}
+For each choice \(b_p\in\{1,2\}\) at the prime powers \(p^e\parallel m\),
+there is a positive odd integer \(v\) with \(\MH(m,2v)\) and
+\(v\equiv b_p\pmod{p^e}\) at every such factor.
+\end{lemma}
+
+\begin{proof}
+The case \(m=1\) follows from the ordinary order-two matrix. For \(m>1\),
+put \(R=\Z/m\Z\). On a finite abelian group \(G\) of order \(v\), identify
+a sign word \(a\) with its element of the group algebra \(R[G]\). Let
+\(a^*(g)=a(-g)\). A pair of sign words is complementary modulo \(m\) if
+\(aa^*+bb^*=2v[0]\), where \([0]\) is the identity basis element.
+The group-circulant matrices \(A,B\) of these words commute with each
+other and with their transposes. Hence the block matrix
+\[
+ \begin{pmatrix} A&B\\-B^{\mathsf T}&A^{\mathsf T}\end{pmatrix}
+\]
+has Gram matrix \(2vI\) modulo \(m\).
+
+The lengths of such pairs are closed under multiplication. For two pairs
+\((a,b)\) on \(G\) and \((c,d)\) on \(H\), let \(P=(a+b)/2\) and
+\(Q=(a-b)/2\). Exactly one of \(P(g),Q(g)\) is nonzero at each \(g\), and
+that entry is a sign. The two words on \(G\times H\)
+\[
+ X=P\otimes c+Q\otimes d,\qquad Y=P^*\otimes d-Q^*\otimes c
+\]
+thus have sign entries. In the commutative group algebra the cross terms
+cancel, giving
+\[
+ XX^*+YY^*=(PP^*+QQ^*)\otimes(cc^*+dd^*)
+           =2|G||H|[0].
+\]
+The trivial group supplies a pair of length one.
+
+Order the prime divisors of \(m\) increasingly. At a cut in this order
+let \(A\) be the product of the primary factors before the cut, and \(B\)
+the product of the remaining factors. Then \(\gcd(2\varphi(A),B)=1\).
+Indeed, every prime factor of \(\varphi(p^e)=p^{e-1}(p-1)\) is at most
+\(p\). Choose an odd prime \(Q\equiv2\pmod A\), \(Q\equiv1\pmod B\) by
+Dirichlet's theorem. Choose \(d\ge2\) with
+\[
+ d\equiv0\pmod{2\varphi(A)},\qquad d\equiv1\pmod B .
+\]
+Write \(V=1+Q+\cdots+Q^d\). Modulo \(A\), we have \(Q^d=1\) and
+\(Q-1=1\), so \(V=1=2Q^{d-1}\). Modulo \(B\), we have
+\(V=d+1=2=2Q^{d-1}\). In particular \(V\equiv2Q^{d-1}\pmod m\),
+and \(V\) is odd.
+
+To realize this length, let \(G=\F_{Q^{d+1}}^\times/\F_Q^\times\)
+act on the \(V\) points of the projective space of dimension \(d\).
+The action on points is regular. Let \(T\subset G\) correspond to any
+projective hyperplane. Distinct translates of \(T\) are distinct
+hyperplanes. For example, choose the trace-zero hyperplane. If
+multiplication by \(\gamma\) preserves it, then
+\(\operatorname{Tr}(\gamma z)=c\operatorname{Tr}(z)\) for some
+\(c\in\F_Q^\times\) and all \(z\). Nondegeneracy of the trace pairing
+gives \(\gamma=c\). Two distinct hyperplanes meet in
+a subspace of codimension two. Consequently
+\[
+ |T|-|T\cap(g+T)|=Q^{d-1}\qquad(g\ne0),
+\]
+where the group is written additively. The word \(1-2\mathbf{1}_T\) has
+off-zero autocorrelation \(V-4Q^{d-1}\). Pairing it with the constant
+word gives off-zero autocorrelation \(2V-4Q^{d-1}=0\) modulo \(m\).
+We have obtained a complementary length \(V\) equal to \(1\) on the
+first part of the cut and \(2\) on its complement.
+
+These lengths are units modulo \(m\). A length \(V^{\varphi(m)-1}\)
+realizes the inverse residue of \(V\) by the product construction.
+For a given prime \(p\mid m\), multiply the length from the cut immediately
+before \(p\) by the inverse length from the cut immediately after \(p\).
+The resulting length equals \(2\) on the primary factor at \(p\) and \(1\)
+on every other factor. Taking the product over the primes with \(b_p=2\)
+proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{tw-seed}
+If \(r\bmod m\) satisfies \eqref{tw-admissible}, there exists \(s>0\) with
+\(\MH(m,s)\), \(s\equiv2\pmod4\), and \(s\equiv r\pmod m\).
+\end{proposition}
+
+\begin{proof}
+For \(m=1\) take \(s=2\). Otherwise use Lemma~\ref{tw-conic} on every
+primary component, then take \(v\) from Lemma~\ref{tw-switch} for the
+selected values \(b_p\). The Chinese remainder theorem supplies
+\(x\in(\Z/m\Z)^\times\) and \(y\in\Z/m\Z\) such that
+\(r=2v(x^2+1)y^2\pmod m\). Choose a prime \(t\equiv3\pmod4\) with
+\(t\equiv x\pmod m\). The scaled Paley construction and the involution
+construction of Lemmas~\ref{lem:paley-scale} and~\ref{lem:involution},
+applied to the matrix of order \(2v\), give a matrix of order
+\[
+ s_0=2v(t^2+1)+mvt(t-1).
+\]
+Here \(s_0\equiv2\pmod4\) because \(m,v\) are odd and \(t\equiv3\pmod4\).
+By Lemma~\ref{sqs-square-seed}, choose a matrix of positive order
+\(j\equiv1\pmod4\) with \(j\equiv y^2\pmod m\). Tensor the two matrices.
+Their Gram matrices tensor, and the resulting order \(s=s_0j\) has the
+asserted residues. This last factor permits \(y\) to vanish at any
+specified primary components.
+\end{proof}
+
+\begin{theorem}\label{tw-density}
+Let \(n\equiv2\pmod4\) satisfy \eqref{tw-admissible}. For every \(a\ge1\)
+and every \(N\), there exists \(h>N\) with \(\MH(m,h)\),
+\(h\equiv2\pmod4\), and \(h\equiv n\pmod a\).
+\end{theorem}
+
+\begin{proof}
+Write \(4a=2^uL\) with \(L\) odd. Choose an odd multiple \(M>1\) of \(m\)
+and \(L\). For each \(p^f\parallel M\), set \(e=v_p(m)\). Call the prime
+saturated if \(p^e\mid n\), which includes every \(p\nmid m\).
+Prescribe an auxiliary residue \(r\bmod M\) by
+\[
+ r\equiv
+ \begin{cases}
+     1&\text{if }p\text{ is saturated},\\
+     n/4&\text{otherwise}
+ \end{cases}
+ \pmod{p^f}.
+\]
+Division by four takes place in the odd residue ring. At every
+unsaturated prime \(v_p(n)<e\le f\), so the valuation of \(r\bmod p^f\)
+equals \(v_p(n)\). It follows that \(r\) satisfies \eqref{tw-admissible}
+for the enlarged modulus \(M\). Proposition~\ref{tw-seed} gives a
+positive \(s=2s'\equiv2\pmod4\) with \(s\equiv r\pmod M\) and
+\(\MH(M,s)\), which also gives \(\MH(m,s)\).
+
+Let \(A\) and \(B\) be the products of the full primary factors of the
+original modulus \(m\) at the saturated and unsaturated primes,
+respectively. They are coprime and \(AB=m\).
+Proposition~\ref{sqs-zero-four} gives \(\MH(m,j)\) for every sufficiently
+large \(j\equiv0\pmod A\), \(j\equiv4\pmod B\). The Chinese remainder
+theorem allows us to prescribe \(j\) by
+\[
+ \begin{aligned}
+ j&\equiv
+ \begin{cases}
+     n&\text{if }p\text{ is saturated},\\
+     4&\text{otherwise}
+ \end{cases}
+ \pmod{p^f}\quad (p^f\parallel M),\\
+ j&\equiv(n/2)(s')^{-1}\pmod{2^u}.
+ \end{aligned}
+\]
+The inverse exists because \(s'\) is odd. Along the resulting progression
+choose \(j\) beyond the threshold in Proposition~\ref{sqs-zero-four} and larger
+than \(N\). At every primary component of \(M\), the defining congruences
+give \(sj\equiv n\). At \(2^u\) they give \(s'j\equiv n/2\), hence also
+\(sj\equiv n\pmod{2^u}\). Thus \(h=sj\equiv n\pmod{4a}\).
+Tensoring the matrices of orders \(s\) and \(j\) gives \(\MH(m,h)\).
+\end{proof}
